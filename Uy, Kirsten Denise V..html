@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My E-Portfolio</title>
+
+<style>
+/* =================================
+   1. WEBSITE DESIGN AND BACKGROUND
+================================= */
+
+:root {
+    --main-color: #7867a8;
+    --accent-color: #e4dafa;
+    --text-color: #292536;
+    --card-color: rgba(255,255,255,0.91);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-color);
+
+  background-image:
+    linear-gradient(rgba(20,15,35,0.35),
+                    rgba(20,15,35,0.35)),
+    url("deltarunegif.gif");
+
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+background-repeat: no-repeat;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+nav {
+    background: rgba(255,255,255,0.92);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+nav h2 {
+    color: var(--main-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 18px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--main-color);
+}
+
+/* =================================
+   3. HOMEPAGE
+================================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: white;
+    border: none;
+    border-radius: 25px;
+    color: var(--main-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    transform: translateY(-3px);
+}
+
+/* =================================
+   4. GENERAL SECTIONS
+================================= */
+
+section {
+    padding: 75px 8%;
+    scroll-margin-top: 65px;
+}
+
+.section-box {
+    max-width: 1100px;
+    margin: auto;
+    background: var(--card-color);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: var(--main-color);
+    margin-bottom: 25px;
+}
+
+.about-text {
+    text-align: center;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* =================================
+   5. OUTPUT CARDS
+================================= */
+
+.output-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.output-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 220px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+    transition: 0.3s;
+}
+
+.output-card:hover {
+    transform: translateY(-4px);
+}
+
+.output-card:hover {
+    transform: translateY(-6px);
+}
+
+.output-photos {
+    width: 38%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    padding: 10px;
+    align-content: center;
+}
+
+.output-photos img {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.output-content {
+    flex: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+ 
+.output-content h3 {
+    color: var(--main-color);
+    margin-bottom: 10px;
+}
+
+.output-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.output-content a {
+    display: inline-block;
+    background: var(--main-color);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.output-content a:hover {
+    opacity: 0.8;
+}
+
+/* =================================
+   6. REFLECTION
+================================= */
+
+.reflection {
+    line-height: 1.9;
+    text-align: justify;
+    font-size: 16px;
+}
+
+/* =================================
+   7. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.93);
+    color: var(--text-color);
+}
+
+/* =================================
+   8. MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width: 600px) {
+    .output-card {
+        flex-direction: column;
+    }
+
+    .output-photos {
+        width: 100%;
+    }
+
+    .output-photos img {
+        height: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     NAVIGATION BAR
+================================= -->
+
+<nav>
+    <h2>MY E-PORTFOLIO</h2>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#reflection">Reflection</a>
+    </div>
+</nav>
+
+
+<!-- =================================
+     HOMEPAGE
+================================= -->
+
+<header class="hero" id="home">
+    <div class="hero-content">
+
+        <h1 id="studentName">Uy, Kirsten Denise V.</h1>
+
+        <p id="welcomeText">
+            Welcome to my E-Portfolio!
+            This website showcases my learning,
+            activities, achievements, and progress.
+        </p>
+
+        <button onclick="location.href='#outputs'">
+            EXPLORE MY WORK
+        </button>
+
+    </div>
+</header>
+
+
+<!-- =================================
+     ABOUT ME
+================================= -->
+
+<section id="about">
+    <div class="section-box">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p class="about-text" id="aboutText">
+            '        </p>
+
+    </div>
+</section>
+
+
+<!-- =================================
+     13 CT OUTPUTS
+================================= -->
+
+<section id="outputs">
+    <div class="section-box">
+
+        <h2 class="section-title">My Outputs in CT</h2>
+
+        <p style="text-align:center; margin-bottom:30px;">
+           Here are my outputs that i have done throughout the second term :) </p>
+
+        <div class="output-grid" id="outputContainer">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =================================
+     REFLECTION
+================================= -->
+
+<section id="reflection">
+    <div class="section-box">
+
+        <h2 class="section-title">My Reflection</h2>
+
+        <p class="reflection" id="reflectionText">
+            Write your overall reflection here.
+            Discuss what you learned, the challenges
+            you encountered, and how you improved
+            throughout the subject.
+        </p>
+
+    </div>
+</section>
+
+S<script>
+
+/* =================================
+   1. PERSONAL INFORMATION
+================================= */
+
+const studentName = "CREATIVE TECHNOLOGY E-PORTFOLIO.";
+
+const welcomeText =
+"Welcome to my E-Portfolio! This website showcases my learning, progress, and my outputs with scores and reflections in CT.";
+
+const aboutText =
+"Hello! I am Kirsten Denise V. Uy, they also call me KD, I am a student from Grade 9- Graphite, studying in the Regional Science High School for Region 02.";
+
+
+
+/* =================================
+   2. YOUR 13 CT OUTPUTS
+================================= */
+
+
+const outputs = [
+
+{
+title: "Diagnostic Exam- Score: 36/50",
+description: "This helped me become familiar again with coding in c++.",
+image: "diagnostic.png",
+link: ""
+},
+
+{
+title: "Debugging C++ Code- Score 15/15",
+description: "Helped me understand errors we might encounter in coding and how to correct them.",
+image: "debugging.png",
+link: ""
+},
+
+{
+title: "Hero Character Profile- Score: 18/20",
+description: "The basics of c++ applied in a simple code through a hero character profile.",
+image: "hero.png",
+link: ""
+},
+
+{
+title: "Artihmetic and Comparison Operators- Score: 17/17",
+description: "Coding with math basically, using data types called arithmetic and comparison .",
+image: "arithmetic.png",
+link: ""
+},
+
+{
+title: "Logical and Assign Operators- Score: 15/15",
+description: "Boleean and assign data types.",
+image: "logical.png",
+link: ""
+},
+
+{
+title: "Increment and Decrement Operators- Score: 20/20",
+description: "No photo of output available, information from score portal,  Bascally increases or decreases a value of a variable by 1 .",
+image: "score.png",
+link: ""
+},
+
+{
+title: "Quiz #01- Score: 45/50",
+description: "No photo of output available, information from score portal,  About the past lessons (Arithmetic & Comparison Operators, Logical & Assign Operators, Increment & Decrement Operators) .",
+image: "score.png",
+link: ""
+},
+
+{
+title: "Loops- Score: 24/25",
+description: "Simplifies coding instead of copy and pasting the code all over again.",
+image: "loops.png",
+link: ""
+},
+
+{
+title: "Mathtools Assignment- Score: 12/17",
+description: "No photo of output available, information from score portal,  Learning about modules, since it simplifies coding and breaks down its components, like decomposition in the 4 pillars of computational thinking.",
+image: "score.png",
+link: ""
+},
+
+{
+title: "Data Structures Assignment- Score: -",
+description: "Passed the output but no score yet according to the score portal, Data structures assignment.",
+image: "score.png",
+link: ""
+},
+
+{
+title: "Data Structures: Do you Know?- Score: -",
+description: "Passed the output but no score yet according to the score portal, Data structures assignment.",
+image: "score.png",
+link: ""
+},
+
+{
+title: "Summative Test #01 for Term 2- Score: 13/25",
+description: "No photo of output available, pure coding.",
+image: "",
+link: ""
+},
+
+{
+title: "Summative Test #02 for Term 2- Score: 48/50",
+description: "The summary of the lessons after taking the first summative test, where we apply c++ coding in to our daily lives.",
+image: "summativetwo.png",
+link: ""
+}
+
+];
+
+
+/* =================================
+   3. REFLECTION
+================================= */
+
+const reflectionText =
+"This term, to be honest is difficult compared to the previous one, since term 1 talks about simplified coding that has an easy algorithm to follow and computational thinking, term 2 basically takes those previous lessons but disects it to many parts. The reintroduction of c++ was awesome since it showed unfamiliar concepts we did not previously tackle in grade 8. .";
+
+
+/* =================================
+   4. DISPLAY INFORMATION
+================================= */
+
+document.getElementById("studentName").textContent = studentName;
+
+document.getElementById("welcomeText").textContent = welcomeText;
+
+document.getElementById("aboutText").textContent = aboutText;
+
+document.getElementById("reflectionText").textContent = reflectionText;
+
+
+/* =================================
+   5. GENERATE OUTPUT CARDS
+================================= */
+
+const container = document.getElementById("outputContainer");
+
+outputs.forEach((output, index) => {
+
+    const card = document.createElement("div");
+    card.className = "output-card";
+
+    if (output.image) {
+        const img = document.createElement("img");
+        img.src = output.image;
+        img.alt = output.title;
+        card.appendChild(img);
+    }
+
+    const content = document.createElement("div");
+    content.className = "output-content";
+
+    const heading = document.createElement("h3");
+    heading.textContent = output.title;
+
+    const description = document.createElement("p");
+    description.textContent = output.description;
+
+    content.appendChild(heading);
+    content.appendChild(description);
+
+    if (output.link) {
+        const link = document.createElement("a");
+        link.href = output.link;
+        link.textContent = "VIEW OUTPUT";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        content.appendChild(link);
+    }
+
+    card.appendChild(content);
+    container.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
